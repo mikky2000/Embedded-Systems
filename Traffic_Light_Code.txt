@@ -1,0 +1,54 @@
+// C++ code
+//
+
+void setup()
+{
+  pinMode(11, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  
+
+}
+
+void loop()
+{
+  
+    for(int Timer =130; Timer >=0; Timer -=1)
+  {
+    //Serial.println(Timer);
+    //delay(1000);
+      if(Timer >=70)
+      {
+        digitalWrite(13, HIGH);//Red
+        digitalWrite(11, LOW);//Green
+        digitalWrite(12, LOW);//Yellow
+       
+      }
+     else if(Timer >= 60)
+     {
+        digitalWrite(12, HIGH);
+        digitalWrite(11, LOW);
+        digitalWrite(13, LOW);
+     }
+     else if(Timer >= 0)
+     {
+        digitalWrite(11, HIGH);
+        digitalWrite(12, LOW);
+        digitalWrite(13, LOW);
+     }
+    Serial.println(Timer);
+    delay(1000);
+      
+     
+      
+  
+  }
+  
+
+  
+  
+  
+
+  
+}
