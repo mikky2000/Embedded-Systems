@@ -31,7 +31,7 @@ void loop()
         digitalWrite(11, LOW);
         digitalWrite(13, LOW);
      }
-     else if(Timer >= 0)
+     else(Timer >= 0)
      {
         digitalWrite(11, HIGH);
         digitalWrite(12, LOW);
