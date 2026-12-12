@@ -10,6 +10,24 @@ void setup()
   
 
 }
+void RedLight()
+{
+    digitalWrite(13, HIGH);//Red
+    digitalWrite(11, LOW);//Green
+    digitalWrite(12, LOW);//Yellow
+}
+void YellowLight()
+{
+    digitalWrite(12, HIGH);
+    digitalWrite(11, LOW);
+    digitalWrite(13, LOW);
+}
+void GreenLight()
+{
+     digitalWrite(11, HIGH);
+     digitalWrite(12, LOW);
+     digitalWrite(13, LOW);
+}
 
 void loop()
 {
@@ -20,22 +38,15 @@ void loop()
     //delay(1000);
       if(Timer >=70)
       {
-        digitalWrite(13, HIGH);//Red
-        digitalWrite(11, LOW);//Green
-        digitalWrite(12, LOW);//Yellow
-       
+        RedLight();
       }
      else if(Timer >= 60)
      {
-        digitalWrite(12, HIGH);
-        digitalWrite(11, LOW);
-        digitalWrite(13, LOW);
+       YellowLight();
      }
      else
      {
-        digitalWrite(11, HIGH);
-        digitalWrite(12, LOW);
-        digitalWrite(13, LOW);
+        GreenLight();
      }
     Serial.println(Timer);
     delay(1000);
