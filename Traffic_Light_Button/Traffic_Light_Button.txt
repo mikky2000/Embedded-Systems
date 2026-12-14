@@ -1,0 +1,89 @@
+// C++ code
+//
+
+void setup()
+{
+  pinMode(11, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(13, OUTPUT);
+  pinMode(2,  INPUT_PULLUP);
+  Serial.begin(9600);
+  
+
+}
+void RedLight()
+{
+digitalWrite(13, HIGH);//Red
+digitalWrite(11, LOW);//Green
+digitalWrite(12, LOW);//Yellow
+}
+void YellowLight()
+{
+digitalWrite(12, HIGH);
+digitalWrite(11, LOW);
+digitalWrite(13, LOW);
+}
+void GreenLight()
+{
+digitalWrite(11, HIGH);
+digitalWrite(12, LOW);
+digitalWrite(13, LOW);
+}
+
+void loop()
+{
+  
+    for(int Timer =140; Timer >=0; Timer -=1)
+  {
+    //Serial.println(Timer);
+    //delay(1000);
+      if(Timer >=80)
+      {
+       RedLight();
+       
+      }
+     else if(Timer >= 70)
+     {
+        YellowLight();
+     }
+     else if(Timer >=10)
+     {
+       GreenLight();
+      
+     }
+      else //if(Timer >=0)
+      {
+         YellowLight();
+      }
+   
+    Serial.println(Timer);
+    delay(1000);
+      
+       if(digitalRead(2) == HIGH)
+      { 
+             RedLight();
+      for(int Ped =5; Ped >0; Ped -=1)
+      {
+        Serial.println("Ped Crossing");
+        delay(1000);
+      }
+      }
+     
+      
+      
+      
+      
+      
+      
+      
+      
+    
+  }
+  
+   
+ 
+  
+  
+
+  
+}
