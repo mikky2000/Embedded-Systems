@@ -1,0 +1,73 @@
+// C++ code
+//
+int PingPin = 6;
+int LEDpin = 4;
+int BuzzPin = 8;
+
+
+long microsecondsToInches(long microseconds)
+{
+  return microseconds / 74 / 2;
+}
+
+// Convert microseconds to centimetres
+long microsecondsToCentimeters(long microseconds)
+{
+  return microseconds / 29 / 2;
+}
+
+
+
+
+void setup()
+{
+  Serial.begin(9600);
+  pinMode(LEDpin, OUTPUT);
+  pinMode(BuzzPin, OUTPUT);
+}
+
+void loop()
+{
+  
+  long duration, inches, cm;
+  pinMode(PingPin, OUTPUT);
+  digitalWrite(PingPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(PingPin, HIGH);
+  delayMicroseconds(2);
+  digitalWrite(PingPin, LOW);
+  
+  pinMode(PingPin, INPUT);
+  duration = pulseIn(PingPin, HIGH);
+  
+  //Convert duration to cm and inch
+inches = microsecondsToInches(duration);
+cm = microsecondsToCentimeters(duration);
+  
+  //Serial.println(duration);
+ // Serial.println(inches);
+ // Serial.println("in");
+  Serial.println(cm);
+  Serial.println("cm");
+  
+  if(cm < 170)
+  {
+    digitalWrite(LEDpin, HIGH);
+    digitalWrite(BuzzPin, HIGH);
+     Serial.println("Intruder around!!");
+  }
+  else{
+     digitalWrite(LEDpin, LOW);
+     digitalWrite(BuzzPin, LOW);
+  }
+  
+  delay(100);
+}
+
+
+
+
+
+
+
+
