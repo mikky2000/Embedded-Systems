@@ -1,5 +1,12 @@
 // C++ code
 //
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(32, 16, 2);
+
+
+
+
 int PingPin = 6;
 int LEDpin = 4;
 int BuzzPin = 8;
@@ -24,8 +31,28 @@ void setup()
   Serial.begin(9600);
   pinMode(LEDpin, OUTPUT);
   pinMode(BuzzPin, OUTPUT);
+  
+ lcd.init();
+ lcd.setCursor(0,0); 
+ lcd.backlight();
+ lcd.clear();
+  
 }
-
+void LCD()
+{
+  
+  lcd.setCursor(1,0);
+  lcd.print("Intruder Around!!!");
+  //delay(2000);
+}
+void Clear_LCD()
+{
+  
+  lcd.setCursor(0,0);
+  lcd.print("");
+  lcd.clear();
+  //delay(2000);
+}
 void loop()
 {
   
@@ -55,13 +82,17 @@ cm = microsecondsToCentimeters(duration);
     digitalWrite(LEDpin, HIGH);
     digitalWrite(BuzzPin, HIGH);
      Serial.println("Intruder around!!");
+    LCD();
   }
   else{
      digitalWrite(LEDpin, LOW);
      digitalWrite(BuzzPin, LOW);
+    Clear_LCD();
   }
   
   delay(100);
+  
+  
 }
 
 
