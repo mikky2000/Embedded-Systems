@@ -1,8 +1,13 @@
 #include <Servo.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 int ServoPin = 3;
 int LEDPin = 7;
+int BuzzPin = 13;
 int pos =0;
+int blink =0;
 
 Servo myServo;
 
@@ -10,7 +15,13 @@ void setup() {
   // put your setup code here, to run once:
   myServo.attach(ServoPin);
   pinMode(LEDPin, OUTPUT);
+  pinMode(BuzzPin, OUTPUT);
   Serial.begin(9600);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0,0);
+  lcd.clear();
 
 }
 
@@ -23,6 +34,12 @@ void loop() {
     if(pos ==90)
     {
       digitalWrite(LEDPin, HIGH);
+      int count = blink++;
+      lcd.setCursor(1,0);
+      lcd.println("Eggs Scanned:");
+       lcd.print(count);
+      
+
     }
     else{
         digitalWrite(LEDPin, LOW);
