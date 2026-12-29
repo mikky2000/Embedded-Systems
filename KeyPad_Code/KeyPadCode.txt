@@ -2,14 +2,15 @@
 #include <Servo.h>
 #include <LiquidCrystal_I2C.h>
 
+
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 const byte numRows = 4; //number of rows on the keypad
 const byte numCols = 4; //number of columns on the keypad
 
 int ServoPin =11;
-int LEDPin =12;
-int BuzzPin = 13;
+int LED =12;
+int LEDGreen =13;
 int pos=90;
 Servo myServo;
 
@@ -37,8 +38,11 @@ void LCD_Setup()
   lcd.clear();
 };
 
-String password = "112200";
+String password1 = "112200";
+String password2 = "336400";
 String enteredPassword = "";
+
+String Name[2]= {"Dylan Sawyer", "John Walter"};
 
 void Servo_On()
 {
@@ -60,32 +64,34 @@ void Servo_Off()
 
 }
 
-void LED_OutPut()
+void LEDControl()
 {
-   digitalWrite(LEDPin, HIGH);
-   digitalWrite(BuzzPin, HIGH);
-   delay(15);
+  digitalWrite(LED, HIGH);
+  delay(150);
+
+  digitalWrite(LED, LOW);
+  delay(150);
 }
 
 
 void setup() {
   // put your setup code here, to run once:
   pinMode(ServoPin, OUTPUT);
-  pinMode(LEDPin, OUTPUT);
-  pinMode(BuzzPin, OUTPUT);
-  
+  pinMode(LED, OUTPUT);
+  pinMode(LEDGreen, OUTPUT);
+ 
   myServo.attach(ServoPin);
   Serial.begin(9600);
   LCD_Setup();
 
   lcd.setCursor(0,0);
   lcd.print("Enter Password: ");
-
- 
-
+  digitalWrite(LEDGreen, HIGH);
 }
 
 void loop() {
+  //digitalWrite(LEDGreen, HIGH);
+   //LEDControl();
   // put your main code here, to run repeatedly:
  
  // lcd.setCursor(0,0);
@@ -95,10 +101,13 @@ void loop() {
   //int keyPressed = mykeypad.getKey();
   if(keyPressed != NO_KEY) //!= NO_KEY
   {
+    LEDControl();
 
     if(keyPressed == '*')
     {
       enteredPassword = "";
+
+       digitalWrite(LEDGreen, HIGH);
 
       lcd.clear();
       lcd.setCursor(0, 0);
@@ -118,20 +127,44 @@ void loop() {
     {
       lcd.clear();
 
-      if (enteredPassword == password)
+      if (enteredPassword == password1 )
       {
+         digitalWrite(LED, HIGH);
+         digitalWrite(LEDGreen, LOW);
+        lcd.setCursor(0, 0);//change
+        lcd.print("Access Granted To ");
         lcd.setCursor(0, 1);
-        lcd.print("Access Granted!!!");
-        Servo_On();
+        lcd.print(Name[0]);
 
+        Servo_On();
+       
         Serial.println("Correct Password");
+        Serial.println(Name[0]);
+
       }
+      
+      else if (enteredPassword == password2 )
+      {
+         digitalWrite(LED, HIGH);
+         digitalWrite(LEDGreen, LOW);
+
+        lcd.setCursor(0, 0);//change
+        lcd.print("Access Granted To ");
+        lcd.setCursor(0, 1);
+        lcd.print(Name[1]);
+
+        Servo_On();
+       
+        Serial.println("Correct Password");
+        Serial.println(Name[1]);
+
+      }
+      
       else
       {
         lcd.setCursor(0, 1);
         lcd.print("Access Denied!!!");
         Servo_Off();
-
         Serial.println("Wrong Password");
       }
     }
