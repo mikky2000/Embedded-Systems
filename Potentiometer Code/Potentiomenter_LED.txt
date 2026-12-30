@@ -1,0 +1,21 @@
+
+int LED = 11;
+void setup() {
+  // put your setup code here, to run once:
+  //pinMode(A0, INPUT);
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+
+  int Read = analogRead(A0);
+  float Voltage = Read * (5.0/1023.0); //DC TO AC Converter
+  int brightness = Read/4;
+  digitalWrite(LED, brightness);
+  //Serial.println(Voltage);
+  Serial.println(brightness);
+  delay(1);
